@@ -5,19 +5,23 @@ import org.bukkit.World;
 import org.bukkit.WorldCreator;
 import org.bukkit.WorldType;
 import org.bukkit.plugin.java.JavaPlugin;
+import ru.flowcore.auth.AuthListener;
 import ru.flowcore.auth.AuthManager;
 import ru.flowcore.commands.*;
 import ru.flowcore.data.DatabaseManager;
 import ru.flowcore.listeners.JoinQuitListener;
 import ru.flowcore.listeners.ProtectionListener;
 import ru.flowcore.util.CooldownManager;
+import ru.flowcore.util.TeleportManager;
 
 public class FlowCore extends JavaPlugin {
 
     private static FlowCore instance;
+
     private DatabaseManager databaseManager;
     private AuthManager authManager;
     private CooldownManager cooldownManager;
+    private TeleportManager teleportManager;
     private World authWorld;
 
     @Override
