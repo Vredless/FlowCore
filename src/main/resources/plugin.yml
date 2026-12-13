@@ -1,0 +1,31 @@
+name: FlowCore
+version: 1.0.0
+main: ru.flowcore.FlowCore
+api-version: 1.12
+author: vredless@FlowMix
+description: Auth, Teleportation & Security
+commands:
+  register:
+    description: User registration
+    usage: /register <password> <password>
+  login:
+    description: User login
+    usage: /login <password>
+  wakeup:
+    description: Enter to the main world (dimension)
+    usage: /wakeup
+  spawn:
+    description: Enter to the neutral dimension
+    usage: /spawn
+  rtp:
+    description: Random teleportation
+    usage: /rtp
+  sethome:
+    description: Set home point
+    usage: /sethome
+  home:
+    description: Teleport to the home point
+    usage: /home
+  delhome:
+    description: Delete home point
+    usage: /delhome
