@@ -8,8 +8,7 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import ru.flowcore.FlowCore;
 import ru.flowcore.data.PlayerData;
-
-import java.util.Random;
+import ru.flowcore.util.LocationUtil;
 
 public class WakeupCommand implements CommandExecutor {
 
@@ -35,13 +34,8 @@ public class WakeupCommand implements CommandExecutor {
 
         if (target == null || target.getWorld() == null
                 || target.getWorld().equals(plugin.getAuthWorld())) {
-            // Случайная точка в обычном мире
             World world = plugin.getServer().getWorlds().get(0);
-            Random random = new Random();
-            int x = random.nextInt(2000) - 1000;
-            int z = random.nextInt(2000) - 1000;
-            int y = world.getHighestBlockYAt(x, z) + 1;
-            target = new Location(world, x + 0.5, y, z + 0.5);
+            target = LocationUtil.randomLocation(world, 1000);
         }
 
         player.teleport(target);

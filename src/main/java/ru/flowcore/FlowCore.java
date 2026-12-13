@@ -32,11 +32,13 @@ public class FlowCore extends JavaPlugin {
         // Менеджеры
         authManager = new AuthManager(this);
         cooldownManager = new CooldownManager();
+        teleportManager = new TeleportManager(this);
 
         // Создание пустого мира для неавторизованных
         createAuthWorld();
 
         // Регистрация событий
+        Bukkit.getPluginManager().registerEvents(new AuthListener(this), this);
         Bukkit.getPluginManager().registerEvents(new JoinQuitListener(this), this);
         Bukkit.getPluginManager().registerEvents(new ProtectionListener(this), this);
 
@@ -83,5 +85,6 @@ public class FlowCore extends JavaPlugin {
     public DatabaseManager getDatabaseManager() { return databaseManager; }
     public AuthManager getAuthManager() { return authManager; }
     public CooldownManager getCooldownManager() { return cooldownManager; }
+    public TeleportManager getTeleportManager() { return teleportManager; }
     public World getAuthWorld() { return authWorld; }
 }

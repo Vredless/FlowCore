@@ -1,14 +1,11 @@
 package ru.flowcore.commands;
 
-import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
-import org.bukkit.scheduler.BukkitRunnable;
 import ru.flowcore.FlowCore;
-import ru.flowcore.util.ActionBarUtil;
 
 public class SpawnCommand implements CommandExecutor {
 
@@ -28,33 +25,14 @@ public class SpawnCommand implements CommandExecutor {
             player.sendMessage("§cСначала авторизуйтесь.");
             return true;
         }
+        if (plugin.getTeleportManager().isWarmingUp(player.getUniqueId())) {
+            player.sendMessage("§cТелепортация уже выполняется.");
+            return true;
+        }
 
         Location spawn = player.getWorld().getSpawnLocation();
-        player.teleport(spawn);
-
-        // Защита от урона на 10 секунд с отсчётом в action bar
-        plugin.getCooldownManager().setCooldown("damage_protection", player.getUniqueId(), 10_000L);
-
-        new BukkitRunnable() {
-            int seconds = 10;
-
-            @Override
-            public void run() {
-                if (!player.isOnline()) {
-                    cancel();
-                    return;
-                }
-                if (seconds <= 0) {
-                    ActionBarUtil.send(player, "§aЗащита от урона закончилась.");
-                    cancel();
-                    return;
-                }
-                ActionBarUtil.send(player, "§eЗащита от урона: §c" + seconds + " сек");
-                seconds--;
-            }
-        }.runTaskTimer(plugin, 0L, 20L);
-
-        player.sendMessage("§aВы телепортированы на спавн. Защита от урона: 10 сек.");
+        player.sendMessage("§eТелепортация на спавн начнётся через 10 секунд. Не получайте урон.");
+        plugin.getTeleportManager().startWarmup(player, spawn, 10, "Спавн", null);
         return true;
     }
 }

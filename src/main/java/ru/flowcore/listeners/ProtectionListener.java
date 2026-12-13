@@ -15,18 +15,23 @@ public class ProtectionListener implements Listener {
         this.plugin = plugin;
     }
 
+    /** Отмена вармапа телепортации при получении урона. */
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
-    public void onDamage(EntityDamageEvent event) {
+    public void onDamageCancelWarmup(EntityDamageEvent event) {
         if (!(event.getEntity() instanceof Player)) return;
         Player player = (Player) event.getEntity();
 
-        // Защита от урона (spawn/home)
-        if (plugin.getCooldownManager().isOnCooldown("damage_protection", player.getUniqueId())) {
-            event.setCancelled(true);
-            return;
+        if (plugin.getTeleportManager().isWarmingUp(player.getUniqueId())) {
+            plugin.getTeleportManager().cancel(player);
+            player.sendMessage("§cТелепортация отменена — вы получили урон.");
         }
+    }
 
-        // Неавторизованные игроки неуязвимы
+    /** Неавторизованные игроки неуязвимы. */
+    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    public void onAuthWorldDamage(EntityDamageEvent event) {
+        if (!(event.getEntity() instanceof Player)) return;
+        Player player = (Player) event.getEntity();
         if (!plugin.getAuthManager().isAuthenticated(player)) {
             event.setCancelled(true);
         }

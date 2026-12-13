@@ -42,15 +42,16 @@ public class JoinQuitListener implements Listener {
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
         Player player = event.getPlayer();
-        PlayerData data = plugin.getAuthManager().getData(player);
 
-        // Сохраняем последнюю локацию, если игрок был авторизован и не в auth-мире
+        // Отмена активного вармапа
+        plugin.getTeleportManager().cancel(player);
+
+        PlayerData data = plugin.getAuthManager().getData(player);
         if (plugin.getAuthManager().isAuthenticated(player)
                 && !player.getWorld().equals(plugin.getAuthWorld())) {
             data.setLastLocation(player.getLocation());
             plugin.getAuthManager().saveData(data);
         }
-
         plugin.getAuthManager().remove(player);
     }
 }
