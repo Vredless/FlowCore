@@ -8,6 +8,7 @@ import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.inventory.InventoryOpenEvent;
 import org.bukkit.event.player.*;
+import org.bukkit.event.entity.EntityPickupItemEvent;
 import ru.flowcore.FlowCore;
 
 import java.util.Arrays;
@@ -59,8 +60,9 @@ public class AuthListener implements Listener {
     }
 
     @EventHandler(priority = EventPriority.LOWEST)
-    public void onPickup(PlayerPickupItemEvent e) {
-        if (!isAuthed(e.getPlayer())) e.setCancelled(true);
+    public void onPickup(EntityPickupItemEvent e) {
+        if (!(e.getEntity() instanceof Player)) return;
+        if (!isAuthed((Player) e.getEntity())) e.setCancelled(true);
     }
 
     @EventHandler(priority = EventPriority.LOWEST)
