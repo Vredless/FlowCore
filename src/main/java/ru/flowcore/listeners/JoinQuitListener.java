@@ -22,15 +22,15 @@ public class JoinQuitListener implements Listener {
         Player player = event.getPlayer();
         PlayerData data = plugin.getAuthManager().getData(player);
 
+        plugin.getAuthManager().setAuthenticated(player, false);
+
         if (data.isRegistered()) {
-            plugin.getAuthManager().setAuthenticated(player, false);
             player.sendMessage("§eПожалуйста, войдите: §f/login <пароль>");
         } else {
-            plugin.getAuthManager().setAuthenticated(player, false);
             player.sendMessage("§eДобро пожаловать! Зарегистрируйтесь: §f/register <пароль> <пароль>");
         }
 
-        // Телепорт в мир авторизации
+        // Телепорт в пустой мир авторизации
         Location authSpawn = plugin.getAuthWorld().getSpawnLocation();
         player.teleport(authSpawn);
         player.setInvulnerable(true);
@@ -42,15 +42,23 @@ public class JoinQuitListener implements Listener {
     public void onQuit(PlayerQuitEvent event) {
         Player player = event.getPlayer();
 
-        // Отмена активного вармапа
+        // 1. Отменяем активный вармап /spawn или /home
         plugin.getTeleportManager().cancel(player);
 
+        // 2. Отменяем ожидание 2FA (polling к Python-сервису)
+        if (plugin.getLoginCommand() != null) {
+            plugin.getLoginCommand().cancelPolling(player.getUniqueId());
+        }
+
+        // 3. Сохраняем последнюю локацию, если игрок был авторизован и не в auth-мире
         PlayerData data = plugin.getAuthManager().getData(player);
         if (plugin.getAuthManager().isAuthenticated(player)
                 && !player.getWorld().equals(plugin.getAuthWorld())) {
             data.setLastLocation(player.getLocation());
             plugin.getAuthManager().saveData(data);
         }
+
+        // 4. Убираем флаг авторизации из памяти
         plugin.getAuthManager().remove(player);
     }
 }

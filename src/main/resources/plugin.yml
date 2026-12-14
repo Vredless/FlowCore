@@ -29,3 +29,6 @@ commands:
   delhome:
     description: Delete home point
     usage: /delhome
+  2fa:
+    description: Привязка Telegram для 2FA
+    usage: /2fa link

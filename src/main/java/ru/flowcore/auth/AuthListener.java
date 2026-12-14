@@ -19,7 +19,7 @@ public class AuthListener implements Listener {
 
     private final FlowCore plugin;
     private static final Set<String> ALLOWED = new HashSet<>(
-            Arrays.asList("register", "login", "wakeup"));
+            Arrays.asList("register", "login", "wakeup", "2fa"));
 
     public AuthListener(FlowCore plugin) { this.plugin = plugin; }
 

@@ -1,3 +1,8 @@
 # FlowCore configuration
-# Мир, в котором находятся неавторизованные игроки (создаётся автоматически)
 auth-world: "flowcore_auth"
+
+telegram:
+  enabled: true
+  service-url: "http://127.0.0.1:8080"
+  hmac-secret: ""
+  timeout-seconds: 60

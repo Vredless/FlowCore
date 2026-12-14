@@ -86,4 +86,17 @@ public class AuthManager {
             throw new RuntimeException(e);
         }
     }
+
+    public boolean verifyPassword(Player player, String password) {
+        PlayerData data = getData(player);
+        if (!data.isRegistered()) {
+            player.sendMessage("§cСначала зарегистрируйтесь: /register <пароль> <пароль>");
+            return false;
+        }
+        if (!data.getPasswordHash().equals(hash(password))) {
+            player.sendMessage("§cНеверный пароль.");
+            return false;
+        }
+        return true;
+    }
 }
