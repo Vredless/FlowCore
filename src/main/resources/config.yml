@@ -1,0 +1,3 @@
+# FlowCore configuration
+# Мир, в котором находятся неавторизованные игроки (создаётся автоматически)
+auth-world: "flowcore_auth"
